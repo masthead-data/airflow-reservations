@@ -65,9 +65,6 @@ jobs:
           # Move credentials instead of copying to remove them from the workspace
           # This avoids "Permission denied" errors when Docker tries to copy the workspace
           mv ${{ steps.auth.outputs.credentials_file_path }} $HOME/.config/gcloud/application_default_credentials.json
-          # BigQuery is off in the CI SA's project (masthead-ci), so its calls count against masthead-dev instead.
-          jq '.quota_project_id = "masthead-dev"' $HOME/.config/gcloud/application_default_credentials.json > adc.json
-          mv adc.json $HOME/.config/gcloud/application_default_credentials.json
           # Ensure credentials are readable by the Docker container's user (uid 50000)
           chmod 644 $HOME/.config/gcloud/application_default_credentials.json
           # Fix permissions for the workspace so Docker user can read source code
