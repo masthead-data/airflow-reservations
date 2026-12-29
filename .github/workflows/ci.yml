@@ -53,7 +53,7 @@ jobs:
         run: |
           make setup
       - id: auth
-        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'  # v3
+        uses: 'google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77'  # v3
         with:
           workload_identity_provider: 'projects/34661199919/locations/global/workloadIdentityPools/github/providers/github-ci'
           service_account: 'airflow-reservations-test@masthead-ci.iam.gserviceaccount.com'
@@ -140,7 +140,7 @@ jobs:
           cyclonedx-py environment --of JSON -o dist/sbom.cyclonedx.json
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5  # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3  # v3.1.0
         with:
           tag_name: ${{ github.ref_name }}
           files: dist/*
